@@ -1,0 +1,77 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - path: data/raw/heart.csv
+      hash: md5
+      md5: f8376ac9db4d25345aead44787474f27
+      size: 11328
+    - path: src/preprocess.py
+      hash: md5
+      md5: 472110dd8f4847acc0e18e588f61418c
+      size: 606
+    params:
+      params.yaml:
+        preprocess:
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: b1d26ed07e9b5ef2c9b1d0a4314f96e9
+      size: 2397
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 2a362350d0efcc9365b1331d2d3364fe
+      size: 9231
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 2a362350d0efcc9365b1331d2d3364fe
+      size: 9231
+    - path: src/train.py
+      hash: md5
+      md5: 26999739f42460af7fed6c365a19aabb
+      size: 1162
+    params:
+      params.yaml:
+        train:
+          model: RandomForest
+          criterion: gini
+          max_features: sqrt
+          min_samples_split: 10
+          max_depth: 10
+          n_estimators: 100
+          random_state: 42
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 99970406e4c926362f83094dd255e961
+      size: 367704
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: b1d26ed07e9b5ef2c9b1d0a4314f96e9
+      size: 2397
+    - path: models/model.pkl
+      hash: md5
+      md5: 99970406e4c926362f83094dd255e961
+      size: 367704
+    - path: src/evaluate.py
+      hash: md5
+      md5: dc4e6b1e8b9b43dc5eb023c496af37e2
+      size: 2599
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: eace21109c7d0bd162f7f40ed28b48a8
+      size: 276
+    - path: reports/evaluation_report.json
+      hash: md5
+      md5: e6a27101b51c7a46405272b9bd2fa696
+      size: 1003

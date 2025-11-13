@@ -1,0 +1,14 @@
+preprocess:
+  test_size: 0.2
+  random_state: 42
+
+train:
+  model: RandomForest
+  criterion: gini
+  max_features: sqrt
+  min_samples_split: 10
+  max_depth: 10
+  n_estimators : 100
+  random_state: 42
+
+ 
